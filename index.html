@@ -106,22 +106,18 @@
   </style>
 </head>
 <body>
-
 <main id="mainView">
 要辅助的请弟弟随手任务，10秒钟完成<br>
 复制下面这条红字评论<br>
 <span class="red-text">明白人一看就懂www、爱看.top</span><button class="copy-btn">点我复制</button><br>
 粘贴到同频广场里面随机评论3个不同作品<br>
 完成后截图，点击下方按钮上传即可
-
 <button class="up-link" id="goUpload">📸 上传评论截图，领口令<small>传满 3 张自动领取</small></button>
 </main>
-
 <div id="uploadView">
   <div class="camera">📸</div>
   <div class="up-title">上传评论截图，自动领口令</div>
   <div class="up-sub">上传 3 张评论截图即可领取</div>
-
   <div class="label">上传进度：</div>
   <div class="bar">
     <div class="seg"></div>
@@ -129,16 +125,13 @@
     <div class="seg"></div>
   </div>
   <div class="count" id="count">0/3</div>
-
   <button class="pick" id="pick">+ 选择图片</button>
   <div class="ok" id="ok">上传成功，正在跳转…</div>
   <input type="file" id="file" accept="image/*" multiple>
-
   <a class="back" href="#" id="back">← 返回上一页</a>
 </div>
-
 <script>
-  /* ===== 话术库：顺序轮换，每打开一次往下走一句 ===== */
+  /* ===== 话术库：所有人共用一个计数器，逐个往下轮 ===== */
   var LINES = [
     "明白人一看就懂www、爱看.top",
     "话不点透，自行体会www、爱看.top",
@@ -178,7 +171,6 @@
     "懂的都已经安排好了www、爱看.top",
     "话不多说，自行斟酌www、爱看.top",
     "能看懂的自然不迷茫www、爱看.top",
-    "懂的人不用反复讲www、爱看.top",
     "深意留给有心人体会www、爱看.top",
     "识货的人不用多说www、爱看.top",
     "懂的都已经跟上了www、爱看.top",
@@ -194,7 +186,6 @@
     "心领神会，无需多言www、爱看.top",
     "眼光独到，自然知晓www、爱看.top",
     "懂的早已收藏备用www、爱看.top",
-    "话说三分，余下自悟www、爱看.top",
     "机灵的人一眼捕捉www、爱看.top",
     "懂的不用追着问www、爱看.top",
     "看懂的人自有答案www、爱看.top",
@@ -245,31 +236,24 @@
     "浏览器爱看.top",
     "www点爱看.top"
   ];
-
   var TARGET_URL = "https://v.v8l.cn/s/dzajkPX";
-
   /* ===== 全局轮换：计数器放在公共接口上，所有人共用 ===== */
   (function () {
     var el = document.querySelector('#mainView .red-text');
     if (!el || !LINES.length) return;
     var API = 'https://abacus.jasoncameron.dev/hit/aitunfun-kx2026/line';
     el.style.opacity = '0';
-
     function show(i) {
       el.textContent = LINES[((i % LINES.length) + LINES.length) % LINES.length];
       el.style.opacity = '1';
     }
-
     // 兜底：接口挂了就按分钟轮换，至少不会每次都第 1 条
     function fallbackShow() {
       show(Math.floor(Date.now() / 60000));
     }
-
     if (!window.fetch || !window.AbortController) { fallbackShow(); return; }
-
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 2500);
-
     fetch(API + '?_=' + Date.now(), { signal: ctl.signal, cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
@@ -285,7 +269,6 @@
         fallbackShow();
       });
   })();
-
   document.querySelectorAll('.copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var prev = btn.previousElementSibling;
@@ -314,7 +297,6 @@
       }
     });
   });
-
   var mainView = document.getElementById('mainView');
   var uploadView = document.getElementById('uploadView');
   document.getElementById('goUpload').addEventListener('click', function () {
@@ -328,7 +310,6 @@
     mainView.style.display = 'block';
     window.scrollTo(0, 0);
   });
-
   var MAX = 3;
   var files = [];
   var pick = document.getElementById('pick');
@@ -336,12 +317,10 @@
   var countEl = document.getElementById('count');
   var okEl = document.getElementById('ok');
   var segs = document.querySelectorAll('.seg');
-
   pick.addEventListener('click', function () {
     if (files.length >= MAX) return;
     fileInput.click();
   });
-
   fileInput.addEventListener('change', function () {
     var list = Array.prototype.slice.call(fileInput.files || []);
     list.forEach(function (f) {
@@ -350,7 +329,6 @@
     fileInput.value = '';
     render();
   });
-
   function render() {
     countEl.textContent = files.length + '/' + MAX;
     segs.forEach(function (s, i) {

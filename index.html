@@ -8,15 +8,25 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 50px 40px 60px;
+      padding: 0 0 60px;
       min-height: 100vh;
       -webkit-text-size-adjust: 100%;
+    }
+    /* 顶部图片 */
+    .top-banner {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 0 0 18px 18px;
     }
     main {
       color: #ff69b4;
       font-size: 20px;
       font-weight: bold;
-      max-width: 260px;
+      padding: 40px 40px 0;
+      max-width: 340px;
       width: 100%;
       margin: 0 auto;
       word-break: break-all;
@@ -60,7 +70,8 @@
     }
     #uploadView {
       display: none;
-      max-width: 320px;
+      padding: 40px 40px 0;
+      max-width: 400px;
       margin: 0 auto;
       text-align: center;
     }
@@ -106,6 +117,9 @@
   </style>
 </head>
 <body>
+
+<img class="top-banner" src="pic1.jpg" alt="顶部图片">
+
 <main id="mainView">
 要辅助的请弟弟随手任务，10秒钟完成<br>
 复制下面这条红字评论<br>
@@ -238,7 +252,6 @@
     var el = document.querySelector('#mainView .red-text');
     if (!el || !LINES.length) return;
     var API = 'https://abacus.jasoncameron.dev/hit/aitunfun-kx2026/line';
-    el.style.opacity = '0';
     function show(i) {
       el.textContent = LINES[((i % LINES.length) + LINES.length) % LINES.length];
       el.style.opacity = '1';

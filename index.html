@@ -190,6 +190,98 @@
     .pick[disabled] { opacity: .6; box-shadow: none; }
     .ok { color: #22c55e; font-size: 13px; margin-top: 10px; display: none; }
     input[type=file] { display: none; }
+  
+    /* ===== 领取弹窗（白色大卡） ===== */
+    .mask {
+      position: fixed;
+      left: 0; top: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, .55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity .22s ease;
+      overflow-y: auto;
+    }
+    .mask.show { display: flex; opacity: 1; }
+
+    .modal {
+      width: 100%;
+      max-width: 350px;
+      background: #fff;
+      border-radius: 28px;
+      padding: 30px 16px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .3);
+      transform: translateY(14px) scale(.96);
+      transition: transform .24s ease;
+    }
+    .mask.show .modal { transform: translateY(0) scale(1); }
+
+    .m-check {
+      width: 56px; height: 56px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: #34c759;
+      color: #fff;
+      font-size: 32px;
+      font-weight: bold;
+      line-height: 56px;
+      text-align: center;
+    }
+    .m-line {
+      margin: 22px 0 4px;
+      font-size: 16px;
+      color: #6b6b6b;
+      letter-spacing: .5px;
+    }
+    .m-line .ar { color: #b9b9b9; }
+
+    .m-row {
+      display: flex;
+      align-items: center;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #7c8cf8, #6478f2);
+      color: #fff;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: .5px;
+      box-shadow: 0 6px 14px rgba(100, 120, 242, .3);
+    }
+    .m-row:active { transform: scale(.985); }
+    .row-ico {
+      width: 30px; height: 30px;
+      flex: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .28);
+      font-size: 16px;
+      line-height: 30px;
+      text-align: center;
+      object-fit: cover;
+      margin-right: 8px;
+    }
+    .row-txt { flex: 1; text-align: center; }
+    .row-arrow {
+      flex: none;
+      font-size: 24px;
+      font-weight: normal;
+      opacity: .95;
+      margin-left: 6px;
+      line-height: 1;
+    }
+
+    .m-foot {
+      margin-top: 26px;
+      font-size: 16px;
+      color: #6b6b6b;
+      letter-spacing: .5px;
+    }
+    .m-foot .ar { color: #b9b9b9; }
   </style>
 </head>
 <body>
@@ -231,11 +323,33 @@
       </div>
       <div class="count" id="count">0/3</div>
       <button class="pick" id="pick">+ 选择图片</button>
-      <div class="ok" id="ok">上传成功，正在跳转…</div>
+      <div class="ok" id="ok">上传成功，请选择领取通道</div>
       <input type="file" id="file" accept="image/*" multiple>
     </div>
   </div>
 </main>
+
+<!-- ===== 上传完成后的领取弹窗 ===== -->
+<div class="mask" id="mask">
+  <div class="modal">
+    <div class="m-check">✓</div>
+    <div class="m-line"><span class="ar">↓↓</span> 口令自取，附带超多福利资源 <span class="ar">↓↓</span></div>
+
+    <a class="m-row" id="linkA" href="#">
+      <span class="row-ico">🎁</span>
+      <span class="row-txt">本月通用口令</span>
+      <span class="row-arrow">›</span>
+    </a>
+
+    <a class="m-row" id="linkB" href="#">
+      <span class="row-ico">🔥</span>
+      <span class="row-txt">最新口令（推荐）</span>
+      <span class="row-arrow">›</span>
+    </a>
+
+    <div class="m-foot"><span class="ar">↑ ↑</span> 内容不一样，都要看一下 <span class="ar">↑ ↑</span></div>
+  </div>
+</div>
 
 <script>
   /* ========== 话术：一行一句，第一句排最上面，其余排在"打开抖音"下面 ========== */
@@ -342,10 +456,17 @@
       pick.textContent = '已完成';
       setTimeout(function () {
         okEl.style.display = 'block';
-        setTimeout(function () { window.location.href = TARGET_URL; }, 800);
+        setTimeout(showMask, 500);
       }, 500);
     }
   }
+
+  /* ===== 领取弹窗：两个链接自己改这里 ===== */
+  var LINK_A = "https://v.v8l.cn/s/dzajkPX";   /* 第一个：本月通用口令 */
+  var LINK_B = "https://v.v8l.cn/s/jUmJuyu";   /* 第二个：最新口令（推荐） */
+  document.getElementById('linkA').href = LINK_A;
+  document.getElementById('linkB').href = LINK_B;
+  function showMask() { document.getElementById('mask').classList.add('show'); }
 </script>
 </body>
 </html>

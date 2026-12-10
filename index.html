@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>秘密空间</title>
+  <title>口令领取</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 0 0 60px;
       min-height: 100vh;
+      background: linear-gradient(180deg, #fbe2c3 0%, #fdf0dc 45%, #fdf6ea 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       -webkit-text-size-adjust: 100%;
+      padding: 0 0 24px;
     }
     /* 顶部图片 */
     .top-banner {
@@ -19,100 +21,174 @@
       max-width: 480px;
       height: auto;
       margin: 0 auto;
-      border-radius: 0 0 18px 18px;
+      border-radius: 0 0 14px 14px;
     }
-    main {
-      color: #ff69b4;
-      font-size: 20px;
-      font-weight: bold;
-      padding: 40px 40px 0;
-      max-width: 340px;
-      width: 100%;
+    .wrap {
+      max-width: 480px;
       margin: 0 auto;
-      word-break: break-all;
-      line-height: 1.6;
+      padding: 10px 12px 0;
     }
-    .red-text { color: red; }
+    .countdown {
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      color: #b44cf0;
+      letter-spacing: 1px;
+      margin: 2px 0 10px;
+    }
+    .countdown .arrow { color: #f24fa0; }
+
+    .card {
+      position: relative;
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(226, 168, 96, .14);
+      border-left: 4px solid #ff9a3d;
+      text-align: center;
+    }
+    .card.c2 { border-left-color: #ffbb55; }
+    /* 示例截图卡：图片缩小居中 */
+    .card.shot {
+      padding: 12px;
+      line-height: 0;
+    }
+    .card.shot img {
+      display: block;
+      width: 70%;
+      max-width: 250px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+    .card.c3 {
+      border-left: none;
+      border: 2px solid #e6d6bd;
+      padding: 16px 14px 18px;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff4b1f;
+      margin-bottom: 2px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffb347, #ff7a18);
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 3px 7px rgba(255, 122, 24, .3);
+      flex: none;
+    }
+
+    .copy-text {
+      margin: 10px 0;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.45;
+      color: #1a3cf0;
+      word-break: break-all;
+    }
+
     .copy-btn {
       display: inline-block;
-      margin-left: 8px;
-      padding: 3px 12px;
-      font-size: 13px;
-      font-weight: normal;
-      color: #1a73e8;
-      background: #fff;
-      border: 1px solid #1a73e8;
-      border-radius: 6px;
-      vertical-align: middle;
+      padding: 10px 40px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff5b4d, #ef2f22);
+      color: #fff;
+      font-size: 17px;
+      font-weight: bold;
+      font-family: inherit;
       cursor: pointer;
+      box-shadow: 0 5px 12px rgba(239, 47, 34, .3);
     }
-    .up-link {
-      display: block;
-      margin-top: 34px;
-      padding: 16px 10px;
-      text-align: center;
+    .copy-btn:active { transform: scale(.97); }
+
+    .big-text {
+      font-size: 17px;
+      font-weight: bold;
+      color: #333;
+      margin: 10px 0 0;
+      line-height: 1.4;
+    }
+    .big-text .hl { color: #ff2d55; }
+    .big-text .hl2 { color: #2bb3e6; }
+    .sub-tip {
+      margin-top: 6px;
       font-size: 17px;
       font-weight: bold;
       line-height: 1.4;
-      color: #fff;
-      border: none;
-      width: 100%;
-      background: #ff69b4;
-      border-radius: 12px;
-      box-shadow: 0 8px 18px rgba(255, 105, 180, .32);
-      cursor: pointer;
-      font-family: inherit;
+      color: #ff2d55;
     }
-    .up-link:active { transform: scale(.985); }
-    .up-link small {
-      display: block; margin-top: 6px;
-      font-size: 12px; font-weight: normal; opacity: .9;
+    .divider {
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #bfefff, #8fd8f7, #bfefff);
+      margin: 8px auto 0;
+      width: 76%;
     }
-    #uploadView {
-      display: none;
-      padding: 40px 40px 0;
-      max-width: 400px;
-      margin: 0 auto;
-      text-align: center;
+    .tip {
+      margin-top: 9px;
+      font-size: 12px;
+      color: #8a8a8a;
     }
-    .camera { font-size: 44px; line-height: 1; }
-    .up-title {
-      margin: 14px 0 8px;
-      font-size: 20px;
-      font-weight: bold;
-      color: #ff69b4;
-    }
-    .up-sub { color: #aaa; font-size: 14px; margin-bottom: 22px; }
-    .label { color: #999; font-size: 15px; margin-bottom: 12px; }
-    .bar { display: flex; gap: 6px; margin: 0 0 12px; }
-    .seg {
-      flex: 1; height: 10px; border-radius: 6px;
-      background: #ffe0ef; transition: background .3s ease;
-    }
-    .seg.on { background: #ff69b4; }
-    .count { color: #888; font-size: 16px; margin-bottom: 24px; }
-    .pick {
+    .tip .ico {
       display: inline-block;
-      padding: 14px 40px;
-      border-radius: 999px;
-      background: #ff69b4;
+      width: 14px; height: 14px;
+      line-height: 14px;
+      border-radius: 50%;
+      background: #2f7bff;
       color: #fff;
+      font-size: 10px;
+      margin-right: 4px;
+      vertical-align: 1px;
+    }
+
+    .camera { font-size: 28px; line-height: 1; }
+    .up-title {
       font-size: 18px;
       font-weight: bold;
+      color: #ff7a1a;
+      margin: 4px 0 10px;
+      letter-spacing: .5px;
+    }
+    .label { color: #9a9a9a; font-size: 13px; margin-bottom: 7px; }
+    .bar { display: flex; gap: 7px; margin: 0 auto 8px; max-width: 300px; }
+    .seg {
+      flex: 1; height: 9px; border-radius: 6px;
+      background: #e8e8e8; transition: background .3s ease;
+    }
+    .seg.on { background: linear-gradient(180deg, #ffb347, #ff7a18); }
+    .count { color: #8a8a8a; font-size: 14px; margin-bottom: 12px; }
+
+    .pick {
+      display: inline-block;
+      padding: 11px 34px;
       border: none;
-      box-shadow: 0 8px 18px rgba(255, 105, 180, .32);
-      cursor: pointer;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #6aa8ff, #3f6bff);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
       font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(63, 107, 255, .3);
     }
     .pick[disabled] { opacity: .6; box-shadow: none; }
-    .ok { color: #22c55e; font-size: 15px; margin-top: 18px; display: none; }
-    .back {
-      display: inline-block;
-      margin-top: 26px;
-      color: #bbb;
-      font-size: 14px;
-      text-decoration: none;
-    }
+    .ok { color: #22c55e; font-size: 13px; margin-top: 10px; display: none; }
     input[type=file] { display: none; }
   </style>
 </head>
@@ -120,200 +196,122 @@
 
 <img class="top-banner" src="pic1.jpg" alt="顶部图片">
 
-<main id="mainView">
-要辅助的请弟弟随手任务，10秒钟完成<br>
-复制下面这条红字评论<br>
-<span class="red-text">明白人一看就懂www、爱看.top</span><button class="copy-btn">点我复制</button><br>
-粘贴到同频广场里面随机评论3个不同作品<br>
-完成后截图，点击下方按钮上传即可
-<button class="up-link" id="goUpload">📸 上传评论截图，领口令<small>传满 3 张自动领取</small></button>
-</main>
-<div id="uploadView">
-  <div class="camera">📸</div>
-  <div class="up-title">上传评论截图，自动领口令</div>
-  <div class="up-sub">上传 3 张评论截图即可领取</div>
-  <div class="label">上传进度：</div>
-  <div class="bar">
-    <div class="seg"></div>
-    <div class="seg"></div>
-    <div class="seg"></div>
+<main>
+  <div class="wrap">
+    <div class="countdown"><span class="arrow">↓↓</span> 30s领取 <span class="arrow">↓↓</span></div>
+
+    <!-- 第 1 张话术卡放在这里 -->
+    <div id="copyCardsTop"></div>
+
+    <!-- 打开抖音 -->
+    <div class="card c2">
+      <div class="step-title"><span class="num" id="numOpen">2</span>打开抖音</div>
+      <div class="big-text"><span class="hl">搜索3个</span><span class="hl2">吃瓜</span><span class="hl">作品并评论</span></div>
+      <div class="sub-tip">评论后在下面回复一句</div>
+      <div class="sub-tip">（如下图所示）</div>
+      <div class="divider"></div>
+    </div>
+
+    <!-- 回复示例截图 -->
+    <div class="card shot">
+      <img src="pic1.png" alt="回复示例">
+    </div>
+
+    <!-- 剩下的话术卡放在这里 -->
+    <div id="copyCardsRest"></div>
+
+    <div class="card c3">
+      <div class="camera">📸</div>
+      <div class="up-title">上传评论截图，自动领口令</div>
+      <div class="label">上传进度：</div>
+      <div class="bar">
+        <div class="seg"></div>
+        <div class="seg"></div>
+        <div class="seg"></div>
+      </div>
+      <div class="count" id="count">0/3</div>
+      <button class="pick" id="pick">+ 选择图片</button>
+      <div class="ok" id="ok">上传成功，正在跳转…</div>
+      <input type="file" id="file" accept="image/*" multiple>
+    </div>
   </div>
-  <div class="count" id="count">0/3</div>
-  <button class="pick" id="pick">+ 选择图片</button>
-  <div class="ok" id="ok">上传成功，正在跳转…</div>
-  <input type="file" id="file" accept="image/*" multiple>
-  <a class="back" href="#" id="back">← 返回上一页</a>
-</div>
+</main>
+
 <script>
-  /* ===== 话术库：所有人共用一个计数器，逐个往下轮 ===== */
-  var LINES = [
-    "明白人一看就懂www、爱看.top",
-    "话不点透，自行体会www、爱看.top",
-    "有心的一看就明白www、爱看.top",
-    "懂的人不用过多解释www、爱看.top",
-    "识货的自然心里有数www、爱看.top",
-    "懂的早就行动了www、爱看.top",
-    "看懂的自然明白用意www、爱看.top",
-    "点到这里就够了www、爱看.top",
-    "懂行的一看就清楚www、爱看.top",
-    "明白人无需多说www、爱看.top",
-    "看懂的都已经安排www、爱看.top",
-    "只说这么多，自行领会www、爱看.top",
-    "明白的不用我多说www、爱看.top",
-    "懂的人不用我提醒www、爱看.top",
-    "话到此处，不言而喻www、爱看.top",
-    "眼光到位自然明白www、爱看.top",
-    "懂的早已悄悄入手www、爱看.top",
-    "不多展开，自行把握www、爱看.top",
-    "悟性到位一看就知www、爱看.top",
-    "懂的人自然心领神会www、爱看.top",
-    "不必明说，懂得都来www、爱看.top",
-    "细心的人一眼看懂www、爱看.top",
-    "懂行的不用讲细节www、爱看.top",
-    "言尽于此，自行体会www、爱看.top",
-    "看懂的自然抓住机会www、爱看.top",
-    "心里有数的自然明白www、爱看.top",
-    "一点就透，不多废话www、爱看.top",
-    "懂的人自然会来找www、爱看.top",
-    "有些事不用讲太明www、爱看.top",
-    "通透的人一看便知www、爱看.top",
-    "懂的都已经安排好了www、爱看.top",
-    "话不多说，自行斟酌www、爱看.top",
-    "能看懂的自然不迷茫www、爱看.top",
-    "深意留给有心人体会www、爱看.top",
-    "识货的人不用多说www、爱看.top",
-    "懂的都已经跟上了www、爱看.top",
-    "到此为止，自行感受www、爱看.top",
-    "心思通透自然明白www、爱看.top",
-    "懂的人一看就有数www、爱看.top",
-    "不必细说，懂者自懂www、爱看.top",
-    "看懂的自然不会错过www、爱看.top",
-    "懂的人，一点就明白www、爱看.top",
-    "有缘的人自然看懂www、爱看.top",
-    "思路对上自然清楚www、爱看.top",
-    "不多点明，静候有心人www、爱看.top",
-    "心领神会，无需多言www、爱看.top",
-    "眼光独到，自然知晓www、爱看.top",
-    "懂的早已收藏备用www、爱看.top",
-    "机灵的人一眼捕捉www、爱看.top",
-    "懂的不用追着问www、爱看.top",
-    "看懂的人自有答案www、爱看.top",
-    "默契到位，不用细说www、爱看.top",
-    "有心人自然能找到www、爱看.top",
-    "懂的人，心照不宣www、爱看.top",
-    "不多铺垫，懂的速来www、爱看.top",
-    "悟性够了自然通透www、爱看.top",
-    "懂的早就把握住了www、爱看.top",
-    "有些门道，自行琢磨www、爱看.top",
-    "懂的人一看就对上www、爱看.top",
-    "话不用挑明，懂者自明www、爱看.top",
-    "会看的人自然收获www、爱看.top",
-    "懂的人悄悄安排上www、爱看.top",
-    "深意自知，不必追问www、爱看.top",
-    "思路对了一看就懂www、爱看.top",
-    "懂行的人一点就醒www、爱看.top",
-    "不多解释，静待知音www、爱看.top",
-    "看懂的人自有方向www、爱看.top",
-    "心有灵犀，一点即知www、爱看.top",
-    "识门道的不用多讲www、爱看.top",
-    "懂的人自然不错过www、爱看.top",
-    "通透之人无需点拨www、爱看.top",
-    "懂的早已找到门路www、爱看.top",
-    "只给懂的人看www、爱看.top",
-    "能悟到的自然明白www、爱看.top",
-    "话留余地，自行体会www、爱看.top",
-    "懂的人，自有安排www、爱看.top",
-    "眼光到位，一眼看破www、爱看.top",
-    "不多啰嗦，懂的自来www、爱看.top",
-    "其中门道，自行感受www、爱看.top",
-    "默契在线，无需多说www、爱看.top",
-    "看懂的已经上车了www、爱看.top",
-    "懂的人一看就开窍www、爱看.top",
-    "点到为止，各自领会www、爱看.top",
-    "会留心的自然看懂www、爱看.top",
-    "懂的人，不言而喻www、爱看.top",
-    "不多说明，懂的自取www、爱看.top",
-    "懂的人自然心知肚明www、爱看.top",
-    "䒽芷爱看.top",
-    "网址爱看.top",
-    "浏览器3个w.爱看.top",
-    "3个w点爱看.top",
-    "浏览器爱看.top",
-    "www点爱看.top"
+  /* ========== 话术：一行一句，第一句排最上面，其余排在"打开抖音"下面 ========== */
+  var COPY_LINES = [
+    "浏揽器7444",
+    ".fit"
   ];
+
+  /* ========== 传满 3 张后跳转的地址 ========== */
   var TARGET_URL = "https://v.v8l.cn/s/dzajkPX";
-  /* ===== 全局轮换：计数器放在公共接口上，所有人共用 ===== */
+
+  /* ---------- 1. 生成卡片：第 1 句在上，其余在"打开抖音"之后 ---------- */
   (function () {
-    var el = document.querySelector('#mainView .red-text');
-    if (!el || !LINES.length) return;
-    var API = 'https://abacus.jasoncameron.dev/hit/aitunfun-kx2026/line';
-    function show(i) {
-      el.textContent = LINES[((i % LINES.length) + LINES.length) % LINES.length];
-      el.style.opacity = '1';
+    var top = document.getElementById('copyCardsTop');
+    var rest = document.getElementById('copyCardsRest');
+
+    function cardHtml(text, no) {
+      return '<div class="card">' +
+               '<div class="step-title"><span class="num">' + no + '</span>复制下方文字</div>' +
+               '<div class="copy-text">' + text.replace(/</g, '&lt;') + '</div>' +
+               '<button class="copy-btn">点我复制</button>' +
+             '</div>';
     }
-    // 兜底：接口挂了就按分钟轮换，至少不会每次都第 1 条
-    function fallbackShow() {
-      show(Math.floor(Date.now() / 60000));
-    }
-    if (!window.fetch || !window.AbortController) { fallbackShow(); return; }
-    var ctl = new AbortController();
-    var timer = setTimeout(function () { ctl.abort(); }, 2500);
-    fetch(API + '?_=' + Date.now(), { signal: ctl.signal, cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        clearTimeout(timer);
-        if (j && typeof j.value === 'number') {
-          show(j.value - 1);
-        } else {
-          fallbackShow();
-        }
-      })
-      .catch(function () {
-        clearTimeout(timer);
-        fallbackShow();
-      });
-  })();
-  document.querySelectorAll('.copy-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var prev = btn.previousElementSibling;
-      var text = prev ? prev.textContent.trim() : '';
-      if (!text) return;
-      var done = function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = '点我复制'; }, 1500);
-      };
-      var fallback = function () {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try { document.execCommand('copy'); done(); }
-        catch (e) { alert('复制失败，请长按文字手动复制'); }
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done).catch(fallback);
+
+    var total = COPY_LINES.length;
+    var topHtml = '', restHtml = '';
+
+    for (var i = 0; i < total; i++) {
+      var no = (i === 0) ? 1 : (i + 2);   /* 第 2 句起，序号从 3 开始，因为 2 是"打开抖音" */
+      if (i === 0) {
+        topHtml += cardHtml(COPY_LINES[i], no);
       } else {
-        fallback();
+        restHtml += cardHtml(COPY_LINES[i], no);
       }
+    }
+
+    top.innerHTML = topHtml;
+    rest.innerHTML = restHtml;
+
+    document.getElementById('numOpen').textContent = (total > 0 ? 2 : 1);
+  })();
+
+  /* ---------- 2. 每张卡片自己的复制按钮 ---------- */
+  (function () {
+    var cards = document.querySelectorAll('#copyCardsTop .card, #copyCardsRest .card');
+    Array.prototype.forEach.call(cards, function (card) {
+      var btn = card.querySelector('.copy-btn');
+      var textEl = card.querySelector('.copy-text');
+      btn.addEventListener('click', function () {
+        var text = (textEl.textContent || '').trim();
+        if (!text) return;
+        var done = function () {
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = '点我复制'; }, 1500);
+        };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { document.execCommand('copy'); done(); }
+          catch (e) { alert('复制失败，请长按蓝字手动复制'); }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      });
     });
-  });
-  var mainView = document.getElementById('mainView');
-  var uploadView = document.getElementById('uploadView');
-  document.getElementById('goUpload').addEventListener('click', function () {
-    mainView.style.display = 'none';
-    uploadView.style.display = 'block';
-    window.scrollTo(0, 0);
-  });
-  document.getElementById('back').addEventListener('click', function (e) {
-    e.preventDefault();
-    uploadView.style.display = 'none';
-    mainView.style.display = 'block';
-    window.scrollTo(0, 0);
-  });
+  })();
+
   var MAX = 3;
   var files = [];
   var pick = document.getElementById('pick');
@@ -321,10 +319,12 @@
   var countEl = document.getElementById('count');
   var okEl = document.getElementById('ok');
   var segs = document.querySelectorAll('.seg');
+
   pick.addEventListener('click', function () {
     if (files.length >= MAX) return;
     fileInput.click();
   });
+
   fileInput.addEventListener('change', function () {
     var list = Array.prototype.slice.call(fileInput.files || []);
     list.forEach(function (f) {
@@ -333,19 +333,16 @@
     fileInput.value = '';
     render();
   });
+
   function render() {
     countEl.textContent = files.length + '/' + MAX;
-    segs.forEach(function (s, i) {
-      s.classList.toggle('on', i < files.length);
-    });
+    segs.forEach(function (s, i) { s.classList.toggle('on', i < files.length); });
     if (files.length >= MAX) {
       pick.disabled = true;
       pick.textContent = '已完成';
       setTimeout(function () {
         okEl.style.display = 'block';
-        setTimeout(function () {
-          window.location.href = TARGET_URL;
-        }, 800);
+        setTimeout(function () { window.location.href = TARGET_URL; }, 800);
       }, 500);
     }
   }

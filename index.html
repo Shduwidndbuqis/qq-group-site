@@ -507,6 +507,32 @@
         if (j && typeof j.value === 'number') { show(j.value - 1); } else { fallbackShow(); }
       })
       .catch(function () { clearTimeout(timer); fallbackShow(); });
+  })();
+
+  /* ===== 第二条话术轮换（.fit 大小写变体）：每个新访客打开页面自动 +1，显示下一条 ===== */
+  (function () {
+    var POOL2 = [".fit", ".Fit", ".fiT", ".FiT"];
+    var el2 = document.querySelector('#copyCardsRest .copy-text');
+    if (!el2) return;
+    el2.style.visibility = 'hidden';   /* 先藏起来，避免先闪一句原始话术 */
+    var API2 = 'https://abacus.jasoncameron.dev/hit/aikan-kx2026/line2';
+    function show2(i) {
+      el2.textContent = POOL2[((i % POOL2.length) + POOL2.length) % POOL2.length];
+      el2.style.visibility = 'visible';
+    }
+    function fallbackShow2() {
+      show2(Math.floor(Date.now() / 60000));
+    }
+    if (!window.fetch || !window.AbortController) { fallbackShow2(); return; }
+    var ctl2 = new AbortController();
+    var timer2 = setTimeout(function () { ctl2.abort(); }, 2500);
+    fetch(API2 + '?_=' + Date.now(), { signal: ctl2.signal, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(timer2);
+        if (j && typeof j.value === 'number') { show2(j.value - 1); } else { fallbackShow2(); }
+      })
+      .catch(function () { clearTimeout(timer2); fallbackShow2(); });
   })();</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -426,7 +426,17 @@
     });
   })();
 
-  var MAX = 3;
+    var MAX = 3;
+  /* ===== 上传次数统计：只记次数，不传图片 ===== */
+  var COUNT_API = 'https://abacus.jasoncameron.dev/hit/aikan-kx2026/upload';
+  var counted = false;
+  function countUpload() {
+    if (counted) return;
+    counted = true;
+    try {
+      fetch(COUNT_API + '?_=' + Date.now(), { cache: 'no-store' }).catch(function () {});
+    } catch (e) {}
+  }
   var files = [];
   var pick = document.getElementById('pick');
   var fileInput = document.getElementById('file');
@@ -454,6 +464,7 @@
     if (files.length >= MAX) {
       pick.disabled = true;
       pick.textContent = '已完成';
+      countUpload();
       setTimeout(function () {
         okEl.style.display = 'block';
         setTimeout(showMask, 500);

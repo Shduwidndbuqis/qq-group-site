@@ -488,9 +488,11 @@
     ];
     var el = document.querySelector('#copyCardsTop .copy-text');
     if (!el) return;
+    el.style.visibility = 'hidden';   /* 先藏起来，避免先闪一句原始话术 */
     var API = 'https://abacus.jasoncameron.dev/hit/aikan-kx2026/line';
     function show(i) {
       el.textContent = POOL[((i % POOL.length) + POOL.length) % POOL.length];
+      el.style.visibility = 'visible';
     }
     function fallbackShow() {
       show(Math.floor(Date.now() / 60000));

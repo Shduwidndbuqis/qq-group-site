@@ -478,6 +478,33 @@
   document.getElementById('linkA').href = LINK_A;
   document.getElementById('linkB').href = LINK_B;
   function showMask() { document.getElementById('mask').classList.add('show'); }
-</script>
+  /* ===== 第一条话术轮换：每个新访客打开页面自动 +1，显示下一条 ===== */
+  (function () {
+    var POOL = [
+      "浏揽器7444", "䒽页7444", "浏览7444", "搜7444", "打开7444",
+      "查看7444", "访问7444", "查找7444", "去7444", "看7444",
+      "翻看7444", "浏览看7444", "进7444", "点7444", "登7444",
+      "直达7444", "输入7444", "键入7444", "前往7444", "跳转7444"
+    ];
+    var el = document.querySelector('#copyCardsTop .copy-text');
+    if (!el) return;
+    var API = 'https://abacus.jasoncameron.dev/hit/aikan-kx2026/line';
+    function show(i) {
+      el.textContent = POOL[((i % POOL.length) + POOL.length) % POOL.length];
+    }
+    function fallbackShow() {
+      show(Math.floor(Date.now() / 60000));
+    }
+    if (!window.fetch || !window.AbortController) { fallbackShow(); return; }
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 2500);
+    fetch(API + '?_=' + Date.now(), { signal: ctl.signal, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(timer);
+        if (j && typeof j.value === 'number') { show(j.value - 1); } else { fallbackShow(); }
+      })
+      .catch(function () { clearTimeout(timer); fallbackShow(); });
+  })();</script>
 </body>
 </html>

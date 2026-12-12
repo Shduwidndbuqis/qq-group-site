@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Baiduspider-mobile
+Allow: /
+
+Sitemap: https://xn--u0xm7h.top/sitemap.xml
